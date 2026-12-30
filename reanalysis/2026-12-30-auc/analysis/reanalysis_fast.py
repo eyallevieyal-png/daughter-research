@@ -2,8 +2,8 @@
 """Fast version: per bootstrap resample compute group metrics once."""
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# reuse load/metrics/sel from reanalysis.py without running its main body:
-src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "reanalysis.py")).read()
+# reuse load/metrics/sel from reanalysis_original.py without running its main body:
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "reanalysis_original.py")).read()
 head = src.split("results={}")[0]
 exec(head)
 

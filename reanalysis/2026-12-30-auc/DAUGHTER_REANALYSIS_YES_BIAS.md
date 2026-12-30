@@ -29,7 +29,7 @@ component (AUC gap +0.02 to +0.07, often CI including 0). The critique
 is **wrong about the scaffold improvement**: structured enumeration /
 full scaffold raises AUC by +0.21 to +0.36 over answer-only and sham in
 every skin, CI far from 0 — that is a genuine discrimination gain that
-no threshold shift can produce. The sham arm is the mirror image: pure
+no threshold shift can produce. The sham arm is the mirror image: mainly a
 criterion shift toward YES (Δc = −1.13 vs A0, YES-rate +41pp) with
 discrimination slightly *worse* than answer-only (AUC −0.085
 [−0.130, −0.046]).
@@ -103,7 +103,7 @@ Free enumeration (Exp17) is pure tendency damage: YES-rate 85–92%,
 or worse. It is the existence proof that enumeration format alone can
 move criterion catastrophically without touching discrimination —
 which is exactly why Exp19's sham control was necessary, and why its
-result (sham = criterion only, scaffold = discrimination) is the
+result (sham = mainly criterion, with AUC falling; scaffold = discrimination) is the
 strongest evidence in the series.
 
 ## 5. Per-experiment verdicts
