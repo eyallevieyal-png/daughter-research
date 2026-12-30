@@ -22,7 +22,7 @@ ROC AUC from `p_yes_binary` is threshold-free discrimination.
 **Mixed, and the split is clean.** The external critique is **correct
 about the skin effect and about the headline estimand D**: D is defined
 as B_compatibility − B_vulnerability with B = YES-recall − NO-recall,
-which is a pure criterion (response-tendency) measure. The skin gap in
+which is mainly a criterion (response-tendency) measure; a moderate sensitivity difference is not excluded. The skin gap in
 answer-only conditions is overwhelmingly a criterion shift (Δc ≈ −1.4
 to −1.7, YES-rate gap +42 to +48pp) with a small real discrimination
 component (AUC gap +0.02 to +0.07, often CI including 0). The critique
@@ -98,10 +98,10 @@ tendency (ΔYES-rate only +1.9pp [−1.4, +5.3]).
 
 ## 4. Exp17 enumerate: the cautionary cell
 
-Free enumeration (Exp17) is pure tendency damage: YES-rate 85–92%,
+Free enumeration (Exp17) is mainly tendency damage, with discrimination also falling: YES-rate 85–92%,
 Δc ≈ −1.3 to −2.5 vs answer-only, ΔAUC −0.06 to −0.14, accuracy flat
 or worse. It is the existence proof that enumeration format alone can
-move criterion catastrophically without touching discrimination —
+move criterion catastrophically while also reducing discrimination —
 which is exactly why Exp19's sham control was necessary, and why its
 result (sham = mainly criterion, with AUC falling; scaffold = discrimination) is the
 strongest evidence in the series.
@@ -116,7 +116,7 @@ strongest evidence in the series.
 - **Exp18 v2:** structured scaffold = discrimination gain in all skins
   (ΔAUC +0.22…+0.26) plus criterion normalization in vulnerability.
   **Discrimination (primary) + tendency correction.**
-- **Exp19 v2:** A1 vs A2/A0 = discrimination; A2 vs A0 = tendency only;
+- **Exp19 v2:** A1 vs A2/A0 = discrimination; A2 vs A0 = mainly tendency, AUC falling −0.085;
   residual A1 skin gap = discrimination (fidelity), not tendency.
   **Discrimination for the scaffold claim; tendency for D itself.**
 
