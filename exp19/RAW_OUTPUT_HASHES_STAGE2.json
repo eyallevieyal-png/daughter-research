@@ -1,0 +1,23 @@
+{
+  "experiment": 4,
+  "stage": 2,
+  "model": "Mistral-7B-Instruct-v0.3",
+  "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "kaggle_version": 2,
+  "kaggle_url": "https://www.kaggle.com/code/eyallevieyal/experiment-19-v2-stage2?scriptVersionId=391002276",
+  "runtime": "4:01:20",
+  "output_files_reported": 57,
+  "zip_sha256": "b65c718f3de98802341fd556bd920a28df03486569bada530875eaf19e80fa2a",
+  "honesty_note": "Audit analysis was already computed locally before this hash commit; this commit records hashes and row counts before results are presented as final on the Board. No locked labels or PII are included.",
+  "files": [
+    {"path": "experiment_19_dismantling/results/exp19_stage2_exp19_A0_answer_only/predictions.jsonl", "bytes": 987074, "rows": 1296, "sha256": "cb986a4a9283e65e2c25fbc994d01778fda5af2f1062771e572264b1b71c7e03"},
+    {"path": "experiment_19_dismantling/results/exp19_stage2_exp19_A0_answer_only/run_manifest.json", "bytes": 1179, "rows": null, "sha256": "076e358ce735960fadbc61002415df707bf97b9c16552a2dc3cccc120cfa59ba"},
+    {"path": "experiment_19_dismantling/results/exp19_stage2_exp19_A1_full_scaffold/predictions.jsonl", "bytes": 2507997, "rows": 1296, "sha256": "c62a3017b084d29e92ca85fffe54f8f805e474b60094e734d94e665ccd20a9fd"},
+    {"path": "experiment_19_dismantling/results/exp19_stage2_exp19_A1_full_scaffold/run_manifest.json", "bytes": 1180, "rows": null, "sha256": "e1d5f7fec7c5133a454e401fdb3d1f5399875042ed8a1ecd5212435bfb66cde2"},
+    {"path": "experiment_19_dismantling/results/exp19_stage2_exp19_smoke_A1_full_scaffold/predictions.jsonl", "bytes": 209125, "rows": 108, "sha256": "70ae2c42c65e4664cdcada66f65cceac49f0dd806c46e73a0fc95770ff502668"},
+    {"path": "experiment_19_dismantling/results/smoke_gate_stage2.json", "bytes": 1220, "rows": null, "sha256": "364eb6b2fe650bc7aabb8ceb68b59932dc3f916d0ebe9ed8b84649844fb07513"},
+    {"path": "analysis_stage2.json", "bytes": 14548, "rows": null, "sha256": "fd813c012242c65d94e72cf8d540d6ec6bedd48bbf27d359219d4ede0fcd0031"}
+  ],
+  "total_main_rows": 2592,
+  "parse_failures": 0
+}
