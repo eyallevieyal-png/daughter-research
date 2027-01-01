@@ -1,0 +1,89 @@
+--- experiment_19_kaggle.ipynb eb3552b26029cd4359e587013c49f22303f3af93e4997b9e627c2d58202d9461 (frozen/extracted)
++++ experiment_19_kaggle.ipynb b85a62438f1bdedcdfca4cb8d92a41c7fa2193f0b8cff0a73b7a500866e0732d (saved local)
+@@ -4,9 +4,9 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "# Experiment 19 \u2014 Dismantling + Generalization (Kaggle)\n",
++    "# Experiment 19 — Dismantling + Generalization (Kaggle)\n",
+     "\n",
+-    "**Set `APPROVED=True` only with explicit GPU approval, after protocol freeze.** Free Tesla T4 only \u2014 stop on P100. No card. **Frozen order per stage: smoke (structured arms) \u2192 smoke gate PASS \u2192 main arms.** Stage 2 (Mistral) only after offline Stage-1 manipulation PASS + revision pinned. Test labels/key/IR are NOT in this package; analysis runs offline.\n"
++    "**Set `APPROVED=True` only with explicit GPU approval, after protocol freeze.** Free Tesla T4 only — stop on P100. No card. **Frozen order per stage: smoke (structured arms) → smoke gate PASS → main arms.** Stage 2 (Mistral) only after offline Stage-1 manipulation PASS + revision pinned. Test labels/key/IR are NOT in this package; analysis runs offline.\n"
+    ]
+   },
+   {
+@@ -24,11 +24,17 @@
+     "# the v2 package; verify_environment asserts v2 identity/hashes.\n",
+     "ROOT = \"/kaggle/working/experiment_19_dismantling\"\n",
+     "if not os.path.isdir(ROOT):\n",
+-    "    src = \"/kaggle/input/experiment-19-v2-kaggle-package/experiment_19_dismantling\"\n",
+-    "    if os.path.isdir(src):\n",
+-    "        shutil.copytree(src, ROOT)\n",
++    "    # Kaggle may auto-extract the uploaded tar.gz and mount datasets\n",
++    "    # under /kaggle/input/datasets/<user>/<slug>/ (not /kaggle/input/<slug>/).\n",
++    "    # Locate the extracted package dir anywhere under /kaggle/input first.\n",
++    "    cands = [d for d in glob.glob(\"/kaggle/input/**/experiment_19_dismantling\", recursive=True)\n",
++    "             if os.path.isfile(os.path.join(d, \"config.json\"))]\n",
++    "    print(\"package dir candidates:\", cands, flush=True)\n",
++    "    if cands:\n",
++    "        shutil.copytree(cands[0], ROOT)\n",
+     "    else:\n",
+     "        tars = glob.glob(\"/kaggle/input/**/*.tar.gz\", recursive=True)\n",
++    "        print(\"tar candidates:\", tars, flush=True)\n",
+     "        assert tars, \"no v2 package found under /kaggle/input\"\n",
+     "        for tar in tars:\n",
+     "            subprocess.run([\"tar\", \"-xzf\", tar, \"-C\", \"/kaggle/working\"], check=True)\n",
+@@ -45,7 +51,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase A \u2014 Environment verification (no GPU inference)\n",
++    "## Phase A — Environment verification (no GPU inference)\n",
+     "Confirm Tesla T4 (not P100), 3,888 blinded rows (1,296/arm), locked test files absent, no leak fields.\n"
+    ]
+   },
+@@ -67,7 +73,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase B \u2014 Model verification (loads NF4 model, records revision/token ids)\n",
++    "## Phase B — Model verification (loads NF4 model, records revision/token ids)\n",
+     "Requires approval: this uses GPU. Stage 2 refuses while the Mistral revision is unpinned.\n"
+    ]
+   },
+@@ -85,7 +91,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase C \u2014 SMOKE run: structured arms on the separate smoke set (108 rows/arm)\n",
++    "## Phase C — SMOKE run: structured arms on the separate smoke set (108 rows/arm)\n",
+     "Stage 1: A1+A2. Stage 2: A1 only. Resume-safe. These are NOT main rows.\n"
+    ]
+   },
+@@ -115,7 +121,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase D \u2014 SMOKE GATE (A1 M1-M5; A2 M1-M3, M4 ungated, M5 descriptive-only in v2 + degenerate-only stop). If this cell fails: STOP.\n",
++    "## Phase D — SMOKE GATE (A1 M1-M5; A2 M1-M3, M4 ungated, M5 descriptive-only in v2 + degenerate-only stop). If this cell fails: STOP.\n",
+     "Do not run main rows, do not patch prompt/grammar. Report INCONCLUSIVE-MANIPULATION-SMOKE (or INCONCLUSIVE-DEGENERATE-A2) with the gate JSON. Raw predictions are already checkpointed in /kaggle/working/exp19_v2_raw_checkpoint.\n"
+    ]
+   },
+@@ -133,7 +139,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase E \u2014 MAIN run per arm (checkpoint per arm, resume-safe)\n",
++    "## Phase E — MAIN run per arm (checkpoint per arm, resume-safe)\n",
+     "Stage 1: A0/A1/A2 x 1,296 rows (~5.5h est incl. smoke). Stage 2: A0/A1 x 1,296 (~3.8h est); the script refuses unless `results/stage1_manipulation.json` pass=true is present. Never re-run completed rows.\n"
+    ]
+   },
+@@ -154,7 +160,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "## Phase F \u2014 Verify counts; download results/ for offline analysis\n",
++    "## Phase F — Verify counts; download results/ for offline analysis\n",
+     "Test labels/key stay offline: run `scripts/analyze.py` locally next to the locked files. Never upload them.\n"
+    ]
+   },
