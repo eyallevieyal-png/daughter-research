@@ -1,0 +1,48 @@
+{
+  "arm": "A1_full_scaffold",
+  "backend": {
+    "backend": "hf",
+    "bitsandbytes_version": "0.51.0",
+    "compute_dtype": "float16",
+    "cuda": "13.0",
+    "double_quant": false,
+    "eos_token_id": 2,
+    "gpu": "Tesla T4",
+    "load_seconds": 7.08,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "no_id_seqs": [
+      [
+        8697
+      ],
+      [
+        8697
+      ]
+    ],
+    "no_token_id": 8697,
+    "quantization": "4bit_nf4_explicit",
+    "requested_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "resolved_revision": null,
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "5.20.2",
+    "vram_total_gb": 15.64,
+    "yes_id_seqs": [
+      [
+        1395,
+        3023
+      ],
+      [
+        1395,
+        3023
+      ]
+    ],
+    "yes_token_id": null
+  },
+  "config_hash": "897b52b3c6680a75f47c418500732cbf4667182228be64ee71a3fa46d20ce10a",
+  "dataset_sha256": "da0b879c11b1767c5892a50d2b4af09af61d7d390bf1155abd3f5aaa9de73f53",
+  "prompt_hash": "36237815c6538357bf7ce1618606e873e75822733a5e9d3af406677b39b0e003",
+  "seed": 20270120,
+  "split": "exp19",
+  "stage": 2,
+  "started_unix": 1798727556.5430982,
+  "temperature": 0.0
+}
