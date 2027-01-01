@@ -27,10 +27,20 @@ forced verdict) did. The contrast does not separate connectivity from
 verdict-forcing. Single model, no human QA, main set now seen — no
 tuning on it.
 
-**Stage 2 is open** (Mistral-7B-Instruct-v0.3 generalization, same graphs,
-A0+A1) — permitted by the frozen protocol after the Stage 1 manipulation
-PASS, pending pinning the exact Mistral revision before any output. Not
-launched yet.
+**Stage 2 (Mistral-7B-Instruct-v0.3): INCONCLUSIVE-GATE** (run
+2026-12-31, entry added 2027-01-01). Gate G needs D_A0 of at least +30pp;
+Mistral gave -33.80pp, 95% CI [-42.13, -25.93]. P3 is not met. No
+mechanism or generalization claim. Stage 1 (Qwen) is unchanged, and the
+first combined label reported for Stage 2 is superseded. The numbers are
+as reported by the operator; the results file is not in this repository
+yet, and PR #3 stays open until it is added and reviewed. No rerun.
+
+**AUC robustness audit** (post hoc, 2026-12-31): PASS under its committed
+rule, "criterion-dominant, with a small discrimination advantage for
+compatibility in this model, for the wording tables tested". Frozen
+classifications are unchanged. See `reanalysis/2026-12-31-auc-robustness/`.
+
+Newer dated files in `status/`, when present, come after this page.
 
 ## Earlier results
 
