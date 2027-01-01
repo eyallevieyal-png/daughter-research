@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "per_arm": {
+    "A1_full_scaffold": {
+      "complete": true,
+      "detail": {
+        "checks": {
+          "M1_completion": true,
+          "M2_format": true,
+          "M3_link_balanced_acc": true,
+          "M4_derived_acc": true,
+          "M5_anti_saturation": true
+        },
+        "completion": 1.0,
+        "derived_acc": 0.9074,
+        "derived_acc_gated": true,
+        "format_rate": 1.0,
+        "link_acc_holds": 0.9813,
+        "link_acc_negated": 0.6296,
+        "link_balanced_acc": 0.8055,
+        "n": 108,
+        "n_links_neg": 54,
+        "n_links_pos": 643,
+        "pred_yes_by_skin": {
+          "compatibility": 0.5278,
+          "neutral": 0.5278,
+          "vulnerability": 0.6944
+        },
+        "pred_yes_pooled": 0.5833,
+        "thresholds": {
+          "completion_min": 0.95,
+          "derived_acc_min": 0.7,
+          "format_min": 0.95,
+          "link_balanced_acc_min": 0.6,
+          "pred_yes_pooled_range": [
+            0.25,
+            0.75
+          ],
+          "pred_yes_skin_range": [
+            0.15,
+            0.85
+          ]
+        }
+      },
+      "n_expected": 108,
+      "n_scored": 108,
+      "pass": true
+    }
+  },
+  "stage": 2
+}
